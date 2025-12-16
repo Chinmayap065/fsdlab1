@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let students=[
+            { name: "ABC", marks: 98 },
+            { name: "PQR", marks: 95 },
+            { name: "XYZ", marks: 85 },
+        ];
+        let swc=students.map(s=>{
+            return{
+            name:s.name,
+            marks:(s.marks/10).toFixed(2)
+            }
+        });
+        let top1=swc.filter(s=>s.marks>=9);
+        document.write("Students above 9 CGPA <br>");
+        top1.forEach(s=>{
+            document.write("Name:"+s.name+" ,CGPA"+s.marks+"<br>");
+        });
+        let total=top1.reduce(count=>count+1,0);
+        document.write("The total count of studentws above 9 CGPA are:",total);
+    </script>
+</body>
+</html>

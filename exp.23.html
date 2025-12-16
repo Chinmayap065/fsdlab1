@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button onclick="handleClick()">Click</button><br><br>
+    <div id="hoverBox"
+    onmouseover="handleMouserOver()"
+    onmouseout="handleMouseOut()"
+    style="width:180px;height: 60px;border: 1px solid black;">Hover over this box</div><br><br>
+    <label>Type something</label>
+    <input type="text" id="keyInput" onkeyup="handleKeyUp()">
+    <div id="keyMsg"></div>
+    <label>Focus on this input:</label><br>
+    <input type="text" id="focusInput" onfocus="handleFocus()" onblur="handleBlur()">
+    <div id="focusMsg"></div>
+    <script>
+        function handleClick(){
+            alert("Button clicked!");
+        }
+        function handleMouserOver(){
+            document.getElementById("hoverBox").style.backgorund=red;
+        }
+    </script>
+</body>
+</html>

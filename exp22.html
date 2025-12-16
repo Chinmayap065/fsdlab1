@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form>
+        Username:
+        <input type="text" id="username">
+        <span id="uErr"></span><br><br>
+        Email:
+        <input type="email" id="email">
+        <span id="eErr"></span><br><br>
+        Mobile Number:
+        <input type="text" id="mobile">
+        <span id="mErr"></span><br><Br>
+        Password:
+        <input type="password" id="password">
+        <span id="pErr"></span><br><br>
+        Confirm Password:
+        <input type="password" id="cpassword">
+        <span id="cErr"></span><br><br>
+        Branch:
+        <select id="branch">
+            <option value="">Select</option>
+            <option>CSE</option>
+            <option>MECH</option>
+            <option>ECE</option>
+        </select>
+        <span id="bErr"></span><br><br>
+        Upload Profile Picture:
+       <input type="file" id="photo" accept="image/*">
+       <span id="phErr"></span><br><br>
+       <button type="button" onclick="validate()">Register</button>
+       <button type="reset">Reset</button>
+    </form>
+    <div id="result"></div>
+    <script>
+        function validate(){
+            let u=username.value;
+            let e=email.value;
+            let m=mobile.value;
+            let p=password.value;
+            let cp=cpassword.value;
+            let b=branch.value;
+            let pic=photo.files[0];
+            uErr.innerHTML=eErr.innerHTML=mErr.innerHTML=
+            pErr.innerHTML=cErr.innerHTML=bErr.innerHTML=
+            phErr.innerHTML="";
+            result.innerHTML="";
+            let valid=true;
+            if(u.length<6){
+                uErr.innerHTML="username should be 6 characters";
+                valid=false;
+            }
+            if(!/^[^@]+@[^@]+\.[a-z]{2,}$/i.test(e)){
+                eErr.innerHTML="Invalid email";
+                valid=false;
+            }
+            if(!/^\d{10}$/.test(m)){
+                mErr.innerHTML="Invalid mobile no.";
+                valid=false;
+            }
+            if(!(/[A-Za-z]/.test(p)&&/\d/.test(p))){
+                pErr.innerHTML="not vaild password must contain characters and numbers";
+                valid=false;
+            }
+            if(cp!==p){
+                cErr.innerHTML="Not matching";
+                vaild=false;
+            }
+            if(b===""){
+                bErr.innerHTML="Select branch";
+                vaild=false;
+            }
+            if(!pic){
+                phErr.innerHTML="upload pic";
+                vaild=false;
+            }
+            if(valid){
+                let imgURL=URL.createObjectURL(pic);
+                result.innerHTML=
+                "<h2>Registration successful</h2>"+
+                "<img src='"+imgURL+"'width='100'><br><br>"+
+                "Username"+u+"<br>"+
+                "Email"+e+"<br>"+
+                "mobile"+m+"<br>"+
+                "branch"+b;
+            }
+        }
+    </script>
+</body>
+</html>

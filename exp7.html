@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <ol>
+        <li>apple</li>
+        <li>Bannana</li>
+        <li>Cat</li>
+    </ol>
+    <button class="myBtn">Btn1</button>
+    <button class="myBtn">Btn2</button>
+    <button class="myBtn">Btn3</button>
+    <p id="p1">para1</p>
+    <p>para2</p>
+    <p class="p3">para3</p>
+    <script>
+        document.getElementById("p1").style.backgroundColor="red";
+        document.querySelectorAll("ol li").forEach(items=>{
+            items.style.coloy="blue";
+        });
+        document.querySelectorAll(".myBtn").forEach(button=>{
+            button.addEventListener("click",function(){
+                button.textContent="Clicked!"
+            });
+
+        });
+        document.querySelectorAll("p").forEach(para=>{
+            para.style.fontSize="50px";
+        });
+        document.querySelector(".p3").textContent="Changed Item";
+    </script>
+</body>
+</html>
