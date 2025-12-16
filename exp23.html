@@ -24,6 +24,20 @@
         function handleMouserOver(){
             document.getElementById("hoverBox").style.backgorund=red;
         }
+         function handleMouseOver(){
+            document.getElementById("hoverBox").style.background="white";
+
+        }
+        function handleKeyUp(){
+            let text=document.getElementById("keyInput").value;
+            document.getElementById("keyMsg").innerHTML="you typed:"+text;
+        }
+        function handleFocus(){
+            document.getElementById("focusMsg").innerHTML="input is focused";
+        }
+        function handleBlur(){
+            document.getElementById("focusMsg").innerHTML=''
+        }
     </script>
 </body>
 </html>
